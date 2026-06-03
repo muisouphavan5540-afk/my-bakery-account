@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ບັນຊີຮ້ານເຂົ້າ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🏪 ບັນຊີຮ້ານເຂົ້າ</h1>
+      <div class="month-filter">
+        <label for="monthSelect">📅 ເດືອນ:</label>
+        <input type="month" id="monthSelect" />
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">📊 ສະຫຼຸບ</button>
+      <button class="tab" data-tab="add">➕ ເພີ່ມລາຍການ</button>
+      <button class="tab" data-tab="history">📋 ປະຫວັດ</button>
+    </nav>
+
+    <!-- Dashboard Tab -->
+    <section id="dashboard" class="tab-content active">
+      <div class="summary-cards">
+        <div class="card income-card">
+          <div class="card-icon">💰</div>
+          <div class="card-info">
+            <div class="card-label">ລາຍຮັບທັງໝົດ</div>
+            <div class="card-value" id="totalIncome">0 ກີບ</div>
+          </div>
+        </div>
+        <div class="card expense-card">
+          <div class="card-icon">💸</div>
+          <div class="card-info">
+            <div class="card-label">ລາຍຈ່າຍທັງໝົດ</div>
+            <div class="card-value" id="totalExpense">0 ກີບ</div>
+          </div>
+        </div>
+        <div class="card profit-card">
+          <div class="card-icon">📈</div>
+          <div class="card-info">
+            <div class="card-label">ກຳໄລ / ຂາດທຶນ</div>
+            <div class="card-value" id="totalProfit">0 ກີບ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="charts">
+        <div class="chart-section">
+          <h3>📊 ລາຍຮັບຕາມໝວດ</h3>
+          <div class="bar-chart" id="incomeChart"></div>
+        </div>
+        <div class="chart-section">
+          <h3>📊 ລາຍຈ່າຍຕາມໝວດ</h3>
+          <div class="bar-chart" id="expenseChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Transaction Tab -->
+    <section id="add" class="tab-content">
+      <div class="form-card">
+        <h2>➕ ເພີ່ມລາຍການໃໝ່</h2>
+        <form id="transactionForm">
+          <div class="form-group">
+            <label>ປະເພດ</label>
+            <div class="type-buttons">
+              <button type="button" class="type-btn active" data-type="income">💰 ລາຍຮັບ</button>
+              <button type="button" class="type-btn" data-type="expense">💸 ລາຍຈ່າຍ</button>
+            </div>
+            <input type="hidden" id="txType" value="income" />
+          </div>
+          <div class="form-group">
+            <label for="txCategory">ໝວດໝູ່</label>
+            <select id="txCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="txAmount">ຈຳນວນເງິນ (ກີບ)</label>
+            <input type="number" id="txAmount" placeholder="0" min="0" required />
+          </div>
+          <div class="form-group">
+            <label for="txDate">ວັນທີ</label>
+            <input type="date" id="txDate" required />
+          </div>
+          <div class="form-group">
+            <label for="txNote">ໝາຍເຫດ</label>
+            <input type="text" id="txNote" placeholder="ໝາຍເຫດ (ທາງເລືອກ)" />
+          </div>
+          <button type="submit" class="submit-btn">✅ ບັນທຶກ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- History Tab -->
+    <section id="history" class="tab-content">
+      <div class="history-header">
+        <h2>📋 ລາຍການທັງໝົດ</h2>
+        <button class="delete-month-btn" id="deleteMonthBtn">🗑️ ລຶບທັງໝົດເດືອນນີ້</button>
+      </div>
+      <div id="transactionList" class="transaction-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
